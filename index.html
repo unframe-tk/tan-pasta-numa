@@ -9,6 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="短パスタ沼">
+  <meta property="og:title" content="短パスタ沼 — スパゲッティ以外のパスタ図鑑">
+  <meta property="og:description" content="麺は、すするだけじゃない。妙な形には、ちゃんと理由がある。ショートパスタ30種の図鑑。">
+  <meta property="og:url" content="https://tan-pasta-numa.pages.dev/">
+  <meta property="og:image" content="https://tan-pasta-numa.pages.dev/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,16 +28,6 @@
       <p class="sub">スパゲッティ以外のパスタ図鑑</p>
       <p class="catch">麺は、すするだけじゃない。<br>妙な形には、ちゃんと理由がある。</p>
       <p class="lead">噛んで驚く、3D立体造形標本。</p>
-      <ol class="points">
-        <li><span>01</span><b>噛みしめる</b>すする麺にはない、押し返す弾力。</li>
-        <li><span>02</span><b>運ぶ</b>溝・穴・ひだが、ソースを口まで連れてくる。</li>
-        <li><span>03</span><b>次の1袋</b>食べたら記録して、次の形へ。</li>
-      </ol>
-      <div class="counter" aria-live="polite">
-        <span class="counter-label">食べた</span>
-        <span class="counter-num"><b id="eatenCount">0</b><i> / </i><span id="totalCount">30</span></span>
-        <div class="bar"><span id="progressBar"></span></div>
-      </div>
     </header>
 
     <nav class="controls" aria-label="絞り込み">
@@ -46,7 +43,7 @@
       <span class="tricolore" role="presentation"></span>
       <p>相性　◎ いちばん合う　○ 合う　△ 工夫次第　× 向かない</p>
       <p>サイズ・茹で時間は目安です。実際は袋の表示に従ってください。</p>
-      <p>食べた記録はこのブラウザの中にだけ保存されます。</p>
+      <p><button type="button" class="linkbtn" id="shareSite">このサイトをシェア</button></p>
     </footer>
   </section>
 
@@ -55,9 +52,21 @@
     <article id="detailBody" class="detail"></article>
     <div class="bottombar">
       <a href="#" class="btn back" id="backBtn" aria-label="図鑑の一覧へ戻る">← 一覧</a>
-      <button type="button" class="btn eat" id="eatBtn" aria-pressed="false">食べた！</button>
+      <button type="button" class="btn share" id="shareBtn">シェアする</button>
     </div>
   </section>
+
+  <!-- シェア先（スマホの共有メニューが使えないときに出す） -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-label="シェア">
+      <p class="sheet-title" id="sheetTitle">シェア</p>
+      <a class="sheet-item" id="shareX" target="_blank" rel="noopener">X（旧Twitter）</a>
+      <a class="sheet-item" id="shareLine" target="_blank" rel="noopener">LINE</a>
+      <a class="sheet-item" id="shareFb" target="_blank" rel="noopener">Facebook</a>
+      <button type="button" class="sheet-item" id="shareCopy">リンクをコピー</button>
+      <button type="button" class="sheet-close" id="sheetClose">閉じる</button>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

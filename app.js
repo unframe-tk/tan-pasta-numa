@@ -86,7 +86,8 @@
     if (!useCurrent) current = null;
     const d = shareData();
     haptic(10);
-    if (navigator.share) {
+    if (navigator.share || !$('sheet')) {
+      if (!navigator.share) return;
       try { await navigator.share(d); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     const u = encodeURIComponent(d.url), t = encodeURIComponent(d.text);
@@ -182,11 +183,13 @@
   function bind() {
     $('search').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
     $('backBtn').addEventListener('click', e => { e.preventDefault(); haptic(8); location.hash = ''; });
-    $('shareBtn').addEventListener('click', () => share(true));
-    $('shareSite').addEventListener('click', () => share(false));
-    $('shareCopy').addEventListener('click', copyLink);
-    $('sheetClose').addEventListener('click', () => { $('sheet').hidden = true; });
-    $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
+    // 部品が見つからなくても一覧や詳細が止まらないように、ある場合だけつなぐ
+    const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+    on('shareBtn', 'click', () => share(true));
+    on('shareSite', 'click', () => share(false));
+    on('shareCopy', 'click', copyLink);
+    on('sheetClose', 'click', () => { $('sheet').hidden = true; });
+    on('sheet', 'click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
     window.addEventListener('hashchange', route);
   }
 
