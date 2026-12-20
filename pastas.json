@@ -12,20 +12,20 @@
  ],
  "rarity": {
   "1": {
-   "label": "スーパー",
-   "where": "近所のスーパーで買える"
+   "label": "★☆☆☆",
+   "where": "スーパーで買える"
   },
   "2": {
-   "label": "輸入食材店",
-   "where": "カルディなど輸入食材店で買える"
+   "label": "★★☆☆",
+   "where": "輸入食材店で買える"
   },
   "3": {
-   "label": "専門店",
-   "where": "専門店やイタリアンで出会える"
+   "label": "★★★☆",
+   "where": "専門店・通販で買える"
   },
   "4": {
-   "label": "現地",
-   "where": "日本ではほぼ出会えない"
+   "label": "★★★★",
+   "where": "日本ではほぼ買えない"
   }
  },
  "pastas": [
@@ -104,7 +104,8 @@
     "basis": "実例",
     "src": "https://delishkitchen.tv/recipes/149756598695231782",
     "srcName": "デリッシュキッチン"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "macaroni",
@@ -180,7 +181,8 @@
     "basis": "実例",
     "src": "https://delishkitchen.tv/articles/1162",
     "srcName": "デリッシュキッチン"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "fusilli",
@@ -255,7 +257,8 @@
     "basis": "実例",
     "src": "https://delishkitchen.tv/articles/482",
     "srcName": "デリッシュキッチン"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "conchiglie",
@@ -328,7 +331,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "くぼみ"
   },
   {
    "id": "rigatoni",
@@ -402,7 +406,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "risoni",
@@ -477,7 +482,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ころころ"
   },
   {
    "id": "farfalle",
@@ -551,7 +557,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ひらひら"
   },
   {
    "id": "orecchiette",
@@ -627,7 +634,8 @@
     "basis": "実例",
     "src": "https://macaro-ni.jp/48092?page=4",
     "srcName": "macaroni"
-   }
+   },
+   "look": "くぼみ"
   },
   {
    "id": "casarecce",
@@ -702,7 +710,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "mezze-maniche",
@@ -776,7 +785,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "paccheri",
@@ -849,7 +859,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "lumache",
@@ -922,7 +933,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "くぼみ"
   },
   {
    "id": "radiatori",
@@ -995,7 +1007,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ひらひら"
   },
   {
    "id": "cavatappi",
@@ -1067,7 +1080,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "gemelli",
@@ -1139,7 +1153,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "trofie",
@@ -1211,7 +1226,8 @@
    "type": "乾燥・生どちらも",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "fregola",
@@ -1286,7 +1302,8 @@
    "type": "乾燥・焼いた粒",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ころころ"
   },
   {
    "id": "malloreddus",
@@ -1361,7 +1378,8 @@
    "type": "乾燥・セモリナ粉（サフラン入りも）",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "くぼみ"
   },
   {
    "id": "strozzapreti",
@@ -1434,7 +1452,8 @@
    "type": "乾燥・生どちらも",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "campanelle",
@@ -1508,7 +1527,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ひらひら"
   },
   {
    "id": "calamarata",
@@ -1582,7 +1602,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ころころ"
   },
   {
    "id": "vesuvio",
@@ -1657,7 +1678,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "busiate",
@@ -1731,7 +1753,8 @@
    "type": "乾燥・セモリナ粉（手作りも）",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ねじねじ"
   },
   {
    "id": "anelli",
@@ -1806,7 +1829,8 @@
    "type": "乾燥・セモリナ粉",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ころころ"
   },
   {
    "id": "lorighittas",
@@ -1883,7 +1907,8 @@
    "type": "乾燥・手作り（セモリナ粉）",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ころころ"
   },
   {
    "id": "corzetti",
@@ -1959,7 +1984,8 @@
    "type": "生・乾燥どちらも",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ぺらぺら"
   },
   {
    "id": "su-filindeu",
@@ -2036,7 +2062,8 @@
    "type": "乾燥・手作りのみ",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ぺらぺら"
   },
   {
    "id": "testaroli",
@@ -2110,7 +2137,8 @@
    "type": "焼いてから切る生地",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ぺらぺら"
   },
   {
    "id": "garganelli",
@@ -2186,7 +2214,8 @@
    "type": "卵入り（乾燥・生）",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "つつ"
   },
   {
    "id": "mandilli-di-seta",
@@ -2260,7 +2289,16 @@
    "type": "生パスタ（極薄）",
    "wafu": {
     "basis": "推定"
-   }
+   },
+   "look": "ぺらぺら"
   }
+ ],
+ "looks": [
+  "つつ",
+  "ねじねじ",
+  "くぼみ",
+  "ひらひら",
+  "ころころ",
+  "ぺらぺら"
  ]
 }

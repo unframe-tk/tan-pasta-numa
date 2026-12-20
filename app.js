@@ -7,7 +7,7 @@
   /* ================= 共通 ================= */
   let DATA = null;
   const BY_ID = {};
-  const state = { q: '', rarity: 0, sauce: -1 };
+  const state = { q: '', look: '', rarity: 0, sauce: -1 };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -19,7 +19,8 @@
   // 検索ワード：中黒を外したカタカナ名（例：メッツェ・マニケ → メッツェマニケ）
   const kw = (p) => p.ja.replace(/・/g, '');
   const no = (p) => `No.${String(p.no).padStart(2, '0')}`;
-  const rarity = (r) => `<span class="rarity r${r}">${esc(DATA.rarity[r].label)}</span>`;
+  // レア度は2段：上に星、下に「どこで買えるか」
+  const rarity = (r) => `<span class="rarity r${r}"><span class="stars"><i>レア度</i>${esc(DATA.rarity[r].label)}</span><span class="buy">${esc(DATA.rarity[r].where)}</span></span>`;
   const img = (p, cls) => `<img class="${cls}" src="${esc(p.image)}" alt="${esc(p.ja)}" loading="lazy" decoding="async" width="600" height="450">`;
 
   /* ================= 一覧 ================= */
@@ -32,11 +33,20 @@
   }
 
   function renderChips() {
+    const lab = (t) => { const e = document.createElement('span'); e.className = 'chips-label'; e.textContent = t; return e; };
+    const lc = $('lookChips');
+    if (lc) {
+      lc.innerHTML = ''; lc.append(lab('見た目'));
+      (DATA.looks || []).forEach(l => lc.append(chip(l, state.look === l,
+        () => { state.look = state.look === l ? '' : l; renderList(); })));
+    }
     const rc = $('rarityChips'); rc.innerHTML = '';
+    rc.append(lab('レア度'));
     rc.append(chip('すべて', state.rarity === 0, () => { state.rarity = 0; renderList(); }));
-    [1, 2, 3, 4].forEach(r => rc.append(chip(DATA.rarity[r].label, state.rarity === r,
+    [1, 2, 3, 4].forEach(r => rc.append(chip('★'.repeat(r), state.rarity === r,
       () => { state.rarity = state.rarity === r ? 0 : r; renderList(); })));
     const sc = $('sauceChips'); sc.innerHTML = '';
+    sc.append(lab('食べ方'));
     DATA.sauces.forEach((s, i) => sc.append(chip(s, state.sauce === i,
       () => { state.sauce = state.sauce === i ? -1 : i; renderList(); })));
   }
@@ -49,6 +59,7 @@
   function filtered() {
     const q = norm(state.q);
     return DATA.pastas.filter(p =>
+      (!state.look || p.look === state.look) &&
       (!state.rarity || p.rarity === state.rarity) &&
       (state.sauce < 0 || ok(p.sauces[state.sauce][0])) &&
       (!q || p._search.includes(q)))
@@ -61,7 +72,7 @@
       : isWafu() ? `和風に合うパスタ　${list.length}種（◎は実例レシピあり、○は形からの推定）`
       : `${DATA.sauces[state.sauce]}が ◎ のパスタ　${list.length}種`;
     $('grid').innerHTML = list.length ? list.map(p => `
-      <a class="card" href="#${p.id}">
+      <a class="card" href="${p.id}">
         ${state.sauce >= 0 ? `<span class="mk">${p.sauces[state.sauce][0]}</span>` : ''}
         <span class="no">${no(p)}</span>
         ${img(p, 'img')}
@@ -78,7 +89,7 @@
   let current = null;
   function shareData() {
     if (current) {
-      return { title: `${current.ja} — 短パスタ沼`, text: `${current.ja}｜${current.copy} #短パスタ沼`, url: `${SITE_URL}#${current.id}` };
+      return { title: `${current.ja} — 短パスタ沼`, text: `${current.ja}｜${current.copy} #短パスタ沼`, url: `${SITE_URL}${current.id}` };
     }
     return { title: '短パスタ沼 — スパゲッティ以外のパスタ図鑑', text: '麺は、すするだけじゃない。妙な形には、ちゃんと理由がある。 #短パスタ沼', url: SITE_URL };
   }
@@ -107,98 +118,31 @@
     $('shareCopy').textContent = 'コピーしました';
   }
 
-  /* ================= 詳細 ================= */
-  function nextCard(p, label) {
-    return `<a class="next-card" href="#${p.id}">
-      <span class="label">${label}</span>
-      ${img(p, 'img')}
-      <div class="name">${esc(p.ja)}</div>
-      <div class="why">${esc(p.tags.join('／'))}</div>
-    </a>`;
-  }
-
-  function renderDetail(p) {
-    const spec = [['名前の意味', p.meaning], ['出身地', p.origin], ['サイズ感', p.size], ['茹で時間の目安', p.boilTime], ['主なタイプ', p.type, 'wide']];
-    $('detailBody').innerHTML = `
-      ${img(p, 'hero-img').replace('loading="lazy"', 'fetchpriority="high"')}
-      <div class="body">
-        <p class="d-no">${no(p)}　${esc(p.it.toUpperCase())}</p>
-        <h1 class="d-name">${esc(p.ja)}</h1>
-
-        <p class="where">${rarity(p.rarity)}<span>${esc(DATA.rarity[p.rarity].where)}</span></p>
-
-        <p class="d-copy">${esc(p.copy)}</p>
-        <p class="tags">${p.tags.map(esc).join('<i>／</i>')}</p>
-
-        <section class="sec"><h2>ソース別・相性表<small>SAUCE</small></h2>
-          <table class="sauce-table">${DATA.sauces.map((s, i) => {
-            const [m, c] = p.sauces[i];
-            return `<tr class="${m === '◎' ? 'best' : ''} ${i === state.sauce ? 'picked' : ''}">
-              <td class="s">${esc(s)}</td><td class="m">${m}</td><td class="c">${esc(c)}</td></tr>`;
-          }).join('')}
-          </table>
-          ${p.wafu && p.wafu.basis === '実例'
-            ? `<p class="basis">和風の根拠　実例レシピあり（<a href="${esc(p.wafu.src)}" target="_blank" rel="noopener">${esc(p.wafu.srcName)}</a>）</p>` : ''}
-        </section>
-
-        <section class="sec"><h2>実食メモ＆コツ<small>NOTES</small></h2>
-          <div class="memo"><p>${esc(p.memo)}</p><p class="rule"><b>鉄則</b>${esc(p.tip)}</p></div>
-        </section>
-
-        <section class="sec"><h2>このパスタのレシピを探す<small>RECIPES</small></h2>
-          <ul class="recipes">
-            <li><a href="https://www.google.com/search?q=${encodeURIComponent(kw(p) + ' レシピ')}" target="_blank" rel="noopener"><span class="rt">Googleで「${esc(kw(p))} レシピ」を探す</span><span>↗</span></a></li>
-          </ul>
-        </section>
-
-        <section class="sec"><h2>基本情報<small>SPEC</small></h2>
-          <dl class="spec">${spec.map(([k, v, w]) => `<div class="${w || ''}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        </section>
-
-        <section class="sec"><h2>次の1袋へ<small>NEXT</small></h2>
-          <div class="next">${nextCard(BY_ID[p.similar], '似た食感なら')}${nextCard(BY_ID[p.opposite], '真逆の体験なら')}</div>
-        </section>
-      </div>`;
-    current = p;
-    document.title = `${p.ja} — 短パスタ沼`;
-  }
-
-  /* ================= ルーティング（#id で詳細） ================= */
-  let listScroll = 0;
-  function route() {
-    const p = BY_ID[decodeURIComponent(location.hash.slice(1))];
-    if (p) {
-      if (!$('listView').hidden) listScroll = window.scrollY;
-      $('listView').hidden = true; $('detailView').hidden = false;
-      renderDetail(p); window.scrollTo(0, 0);
-    } else {
-      $('detailView').hidden = true; $('listView').hidden = false;
-      document.title = '短パスタ沼 — スパゲッティ以外のパスタ図鑑';
-      current = null;
-      renderGrid(); window.scrollTo(0, listScroll);
-    }
-  }
+  /* ================= 詳細ページ ================= */
+  // 詳細は penne.html などの静的ページ（build.py で生成）。ここではシェアだけを受け持つ
+  const DETAIL_ID = document.body.dataset.id || '';
 
   function bind() {
-    $('search').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
-    $('backBtn').addEventListener('click', e => { e.preventDefault(); haptic(8); location.hash = ''; });
-    // 部品が見つからなくても一覧や詳細が止まらないように、ある場合だけつなぐ
+    // 部品が見つからなくても止まらないように、ある場合だけつなぐ
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+    on('search', 'input', e => { state.q = e.target.value; renderGrid(); });
     on('shareBtn', 'click', () => share(true));
     on('shareSite', 'click', () => share(false));
     on('shareCopy', 'click', copyLink);
     on('sheetClose', 'click', () => { $('sheet').hidden = true; });
     on('sheet', 'click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
-    window.addEventListener('hashchange', route);
   }
 
   async function init() {
+    // 以前の #penne 形式のリンクは、新しいページへ転送する
+    const old = decodeURIComponent(location.hash.slice(1));
+    if (!DETAIL_ID && /^[a-z-]+$/.test(old)) { location.replace(old); return; }
     try {
       const res = await fetch('pastas.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
       DATA = await res.json();
     } catch (e) {
-      $('grid').innerHTML = '<p class="empty">データを読み込めませんでした。<br>ファイルを直接開くと読み込めません。README の手順でローカルサーバーから開いてください。</p>';
+      if ($('grid')) $('grid').innerHTML = '<p class="empty">データを読み込めませんでした。<br>ファイルを直接開くと読み込めません。README の手順でローカルサーバーから開いてください。</p>';
       return;
     }
     DATA.pastas.forEach((p, i) => {
@@ -206,7 +150,9 @@
       BY_ID[p.id] = p;
       p._search = norm([p.ja, p.it, p.id, ...(p.aliases || []), p.copy, ...(p.tags || []), p.meaning].join('|'));
     });
-    bind(); renderList(); route();
+    bind();
+    if (DETAIL_ID) { current = BY_ID[DETAIL_ID] || null; return; }
+    renderList();
   }
 
   init();

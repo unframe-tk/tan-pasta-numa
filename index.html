@@ -16,6 +16,7 @@
   <meta property="og:url" content="https://tan-pasta-numa.pages.dev/">
   <meta property="og:image" content="https://tan-pasta-numa.pages.dev/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tan-pasta-numa.pages.dev/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,8 +33,9 @@
 
     <nav class="controls" aria-label="絞り込み">
       <input id="search" type="search" placeholder="名前・見た目で探す（ちょうちょ、ねじねじ…）" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="lookChips" role="group" aria-label="見た目"></div>
       <div class="chips" id="rarityChips" role="group" aria-label="レア度"></div>
-      <div class="chips" id="sauceChips" role="group" aria-label="ソースで選ぶ（◎のみ表示）"></div>
+      <div class="chips" id="sauceChips" role="group" aria-label="食べ方で選ぶ"></div>
       <p class="filter-note" id="filterNote"></p>
     </nav>
 
@@ -45,15 +47,6 @@
       <p>サイズ・茹で時間は目安です。実際は袋の表示に従ってください。</p>
       <p><button type="button" class="linkbtn" id="shareSite">このサイトをシェア</button></p>
     </footer>
-  </section>
-
-  <!-- 詳細 -->
-  <section id="detailView" class="view" hidden>
-    <article id="detailBody" class="detail"></article>
-    <div class="bottombar">
-      <a href="#" class="btn back" id="backBtn" aria-label="図鑑の一覧へ戻る">← 一覧</a>
-      <button type="button" class="btn share" id="shareBtn">シェアする</button>
-    </div>
   </section>
 
   <!-- シェア先（スマホの共有メニューが使えないときに出す） -->

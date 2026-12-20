@@ -4,13 +4,23 @@
 
 ## 構成
 
+すべてのファイルを一番上に並べます（フォルダは使いません）。
+
 ```
-index.html
-style.css
-app.js
-pastas.json        … 30種のデータ
-[id].webp          … 30種の画像（すべて一番上に置く）
+index.html        … 一覧（トップ）
+[id].html         … パスタごとのページ30枚（build.py で自動生成。例：penne.html → /penne で開く）
+style.css / app.js
+pastas.json       … 30種のデータ
+[id].webp         … 30種の画像
+og.jpg            … SNSでシェアしたときのプレビュー画像
+sitemap.xml / robots.txt … Google向けの案内
+build.py          … pastas.json からパスタのページと sitemap.xml を作り直すスクリプト
 ```
+
+## データを直したとき
+
+pastas.json を直したら、`python3 build.py` を実行して、出てきた .html と sitemap.xml も一緒に上げます。
+（パスタのページは pastas.json の内容を書き写して作っているため）
 
 ## 手元で動かす
 
@@ -44,9 +54,10 @@ python3 -m http.server 8000
 | id | URLハッシュと画像名に使う英字ID |
 | ja / it | 日本語名 / イタリア語名 |
 | aliases | 検索用の別名・見た目ワード（ひらがなの読みも入れておくとヒットしやすい） |
-| rarity | 1〜4（スーパー / 輸入食材店 / 専門店 / 現地） |
+| rarity | レア度1〜4（星の数。下に「スーパーで買える」などの買える場所を表示） |
 | taste / fun | 美味・面白さ（1〜5） |
 | copy | ひとこと超訳（食感が浮かぶ1行） |
+| look | 見た目の分類（つつ・ねじねじ・くぼみ・ひらひら・ころころ・ぺらぺら） |
 | tags | 食感タグ（例：ヒラヒラ、中心コリッ） |
 | meaning / origin / size / boilTime / type | 基本情報（名前の意味・出身地・サイズ感・茹で時間の目安・主なタイプ） |
 | memo / tip | 実食メモ（形が美味い理由）／鉄則 |

@@ -193,3 +193,19 @@ img { max-width: 100%; }
 .recipes a > span:last-child { flex: none; color: var(--gray); font-family: var(--latin); }
 .recipes a:active { background: #f2f0ea; }
 .recipes .rt small { display: block; margin-top: 1px; font-size: .64rem; letter-spacing: .08em; color: var(--gray); }
+
+/* レア度：上に星、下に買える場所（2段） */
+.rarity, .rarity.r4 { display: inline-flex; flex-direction: column; gap: 1px; background: none; padding: 0; border: none; color: var(--ink); white-space: normal; }
+.rarity .stars { font-size: .78rem; letter-spacing: .12em; color: var(--ink); line-height: 1.3; }
+.rarity .buy { font-size: .7rem; font-weight: 400; color: var(--gray); letter-spacing: 0; line-height: 1.4; }
+.where { align-items: center; }
+.where .rarity .stars { font-size: .9rem; }
+.where .rarity .buy { font-size: .8rem; color: var(--ink); }
+.where b { font-size: .7rem; font-weight: 500; color: var(--gray); letter-spacing: .08em; }
+#rarityChips .chip { letter-spacing: 0; padding: 4px 8px; }
+.chips-label { min-width: 3.4em; }
+
+/* 星の左に「入手難易度」 */
+.rarity .stars i { font-style: normal; font-size: .62rem; letter-spacing: .04em; color: var(--gray); margin-right: 6px; vertical-align: 1px; }
+.where .rarity .stars i { font-size: .7rem; }
+.chips-label { flex: none; align-self: center; font-size: .66rem; color: var(--gray); letter-spacing: .06em; margin-right: 2px; }
