@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>短パスタ沼 — スパゲッティ以外のパスタ図鑑</title>
+  <meta name="description" content="麺は、すするだけじゃない。噛んで驚く、3D立体造形標本。レア度・噛んだときの意外性・ソース別相性で選ぶ、短いパスタの図鑑。">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 一覧 -->
+  <section id="listView" class="view">
+    <header class="masthead">
+      <p class="kicker">A FIELD GUIDE TO SHORT PASTA — 30 SPECIMENS</p>
+      <h1>短パスタ沼</h1>
+      <span class="tricolore" role="presentation"></span>
+      <p class="sub">スパゲッティ以外のパスタ図鑑</p>
+      <p class="catch">麺は、すするだけじゃない。<br>妙な形には、ちゃんと理由がある。</p>
+      <p class="lead">噛んで驚く、3D立体造形標本。</p>
+      <ol class="points">
+        <li><span>01</span><b>噛みしめる</b>すする麺にはない、押し返す弾力。</li>
+        <li><span>02</span><b>運ぶ</b>溝・穴・ひだが、ソースを口まで連れてくる。</li>
+        <li><span>03</span><b>次の1袋</b>食べたら記録して、次の形へ。</li>
+      </ol>
+      <div class="counter" aria-live="polite">
+        <span class="counter-label">食べた</span>
+        <span class="counter-num"><b id="eatenCount">0</b><i> / </i><span id="totalCount">30</span></span>
+        <div class="bar"><span id="progressBar"></span></div>
+      </div>
+    </header>
+
+    <nav class="controls" aria-label="絞り込み">
+      <input id="search" type="search" placeholder="名前・見た目で探す（ちょうちょ、ねじねじ…）" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="rarityChips" role="group" aria-label="レア度"></div>
+      <div class="chips" id="sauceChips" role="group" aria-label="ソースで選ぶ（◎のみ表示）"></div>
+      <p class="filter-note" id="filterNote"></p>
+    </nav>
+
+    <main id="grid" class="grid"></main>
+
+    <footer class="foot">
+      <span class="tricolore" role="presentation"></span>
+      <p>相性　◎ いちばん合う　○ 合う　△ 工夫次第　× 向かない</p>
+      <p>サイズ・茹で時間は目安です。実際は袋の表示に従ってください。</p>
+      <p>食べた記録はこのブラウザの中にだけ保存されます。</p>
+    </footer>
+  </section>
+
+  <!-- 詳細 -->
+  <section id="detailView" class="view" hidden>
+    <article id="detailBody" class="detail"></article>
+    <div class="bottombar">
+      <a href="#" class="btn back" id="backBtn" aria-label="図鑑の一覧へ戻る">← 一覧</a>
+      <button type="button" class="btn eat" id="eatBtn" aria-pressed="false">食べた！</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
