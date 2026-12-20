@@ -137,9 +137,8 @@
               <td class="s">${esc(s)}</td><td class="m">${m}</td><td class="c">${esc(c)}</td></tr>`;
           }).join('')}
           </table>
-          <p class="basis">和風の根拠　${p.wafu.basis === '実例'
-            ? `実例レシピあり（<a href="${esc(p.wafu.src)}" target="_blank" rel="noopener">${esc(p.wafu.srcName)}</a>）`
-            : 'ネット上で実例が見つからず、形からの推定'}</p>
+          ${p.wafu && p.wafu.basis === '実例'
+            ? `<p class="basis">和風の根拠　実例レシピあり（<a href="${esc(p.wafu.src)}" target="_blank" rel="noopener">${esc(p.wafu.srcName)}</a>）</p>` : ''}
         </section>
 
         <section class="sec"><h2>実食メモ＆コツ<small>NOTES</small></h2>
