@@ -167,7 +167,7 @@
   async function init() {
     load();
     try {
-      const res = await fetch('data/pastas.json', { cache: 'no-cache' });
+      const res = await fetch('pastas.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
       DATA = await res.json();
     } catch (e) {

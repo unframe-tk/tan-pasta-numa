@@ -85,7 +85,7 @@
    ],
    "similar": "garganelli",
    "opposite": "orecchiette",
-   "image": "images/3d/penne.webp",
+   "image": "penne.webp",
    "tags": [
     "つるっと",
     "管にソースが入る"
@@ -152,7 +152,7 @@
    ],
    "similar": "conchiglie",
    "opposite": "paccheri",
-   "image": "images/3d/macaroni.webp",
+   "image": "macaroni.webp",
    "tags": [
     "ぷにっと",
     "軽い"
@@ -218,7 +218,7 @@
    ],
    "similar": "gemelli",
    "opposite": "paccheri",
-   "image": "images/3d/fusilli.webp",
+   "image": "fusilli.webp",
    "tags": [
     "らせん",
     "味が濃い"
@@ -284,7 +284,7 @@
    ],
    "similar": "lumache",
    "opposite": "trofie",
-   "image": "images/3d/conchiglie.webp",
+   "image": "conchiglie.webp",
    "tags": [
     "ポケット",
     "中から味"
@@ -351,7 +351,7 @@
    ],
    "similar": "mezze-maniche",
    "opposite": "risoni",
-   "image": "images/3d/rigatoni.webp",
+   "image": "rigatoni.webp",
    "tags": [
     "ずっしり",
     "押し返す"
@@ -419,7 +419,7 @@
    ],
    "similar": "fregola",
    "opposite": "paccheri",
-   "image": "images/3d/risoni.webp",
+   "image": "risoni.webp",
    "tags": [
     "つぶつぶ",
     "お米みたい"
@@ -486,7 +486,7 @@
    ],
    "similar": "campanelle",
    "opposite": "lorighittas",
-   "image": "images/3d/farfalle.webp",
+   "image": "farfalle.webp",
    "tags": [
     "ヒラヒラ",
     "中心コリッ"
@@ -553,7 +553,7 @@
    ],
    "similar": "malloreddus",
    "opposite": "mandilli-di-seta",
-   "image": "images/3d/orecchiette.webp",
+   "image": "orecchiette.webp",
    "tags": [
     "くぼみモチッ",
     "ふちコリッ"
@@ -621,7 +621,7 @@
    ],
    "similar": "strozzapreti",
    "opposite": "risoni",
-   "image": "images/3d/casarecce.webp",
+   "image": "casarecce.webp",
    "tags": [
     "巻き込み",
     "弾む"
@@ -688,7 +688,7 @@
    ],
    "similar": "rigatoni",
    "opposite": "trofie",
-   "image": "images/3d/mezze-maniche.webp",
+   "image": "mezze-maniche.webp",
    "tags": [
     "太短い",
     "ひと口"
@@ -754,7 +754,7 @@
    ],
    "similar": "calamarata",
    "opposite": "su-filindeu",
-   "image": "images/3d/paccheri.webp",
+   "image": "paccheri.webp",
    "tags": [
     "ぺちん",
     "肉厚"
@@ -820,7 +820,7 @@
    ],
    "similar": "conchiglie",
    "opposite": "testaroli",
-   "image": "images/3d/lumache.webp",
+   "image": "lumache.webp",
    "tags": [
     "殻の奥まで",
     "むにっ"
@@ -886,7 +886,7 @@
    ],
    "similar": "campanelle",
    "opposite": "corzetti",
-   "image": "images/3d/radiatori.webp",
+   "image": "radiatori.webp",
    "tags": [
     "ひだひだ",
     "ぷりぷり"
@@ -951,7 +951,7 @@
    ],
    "similar": "fusilli",
    "opposite": "mandilli-di-seta",
-   "image": "images/3d/cavatappi.webp",
+   "image": "cavatappi.webp",
    "tags": [
     "バネ",
     "ぷりっ"
@@ -1016,7 +1016,7 @@
    ],
    "similar": "casarecce",
    "opposite": "paccheri",
-   "image": "images/3d/gemelli.webp",
+   "image": "gemelli.webp",
    "tags": [
     "ねじれ",
     "ぎゅっと固い"
@@ -1081,7 +1081,7 @@
    ],
    "similar": "strozzapreti",
    "opposite": "paccheri",
-   "image": "images/3d/trofie.webp",
+   "image": "trofie.webp",
    "tags": [
     "くにくに",
     "小さなよじれ"
@@ -1149,7 +1149,7 @@
    ],
    "similar": "risoni",
    "opposite": "paccheri",
-   "image": "images/3d/fregola.webp",
+   "image": "fregola.webp",
    "tags": [
     "プチッ",
     "香ばしい"
@@ -1217,7 +1217,7 @@
    ],
    "similar": "orecchiette",
    "opposite": "mandilli-di-seta",
-   "image": "images/3d/malloreddus.webp",
+   "image": "malloreddus.webp",
    "tags": [
     "ぎっしり",
     "筋で絡む"
@@ -1283,7 +1283,7 @@
    ],
    "similar": "casarecce",
    "opposite": "risoni",
-   "image": "images/3d/strozzapreti.webp",
+   "image": "strozzapreti.webp",
    "tags": [
     "手より",
     "もちっと重い"
@@ -1350,7 +1350,7 @@
    ],
    "similar": "radiatori",
    "opposite": "fregola",
-   "image": "images/3d/campanelle.webp",
+   "image": "campanelle.webp",
    "tags": [
     "フリル",
     "空洞もちっ"
@@ -1417,7 +1417,7 @@
    ],
    "similar": "paccheri",
    "opposite": "trofie",
-   "image": "images/3d/calamarata.webp",
+   "image": "calamarata.webp",
    "tags": [
     "イカそっくり",
     "むっちり"
@@ -1485,7 +1485,7 @@
    ],
    "similar": "cavatappi",
    "opposite": "mandilli-di-seta",
-   "image": "images/3d/vesuvio.webp",
+   "image": "vesuvio.webp",
    "tags": [
     "火山",
     "分厚い層"
@@ -1552,7 +1552,7 @@
    ],
    "similar": "fusilli",
    "opposite": "fregola",
-   "image": "images/3d/busiate.webp",
+   "image": "busiate.webp",
    "tags": [
     "電話コード",
     "むちっと弾む"
@@ -1620,7 +1620,7 @@
    ],
    "similar": "risoni",
    "opposite": "paccheri",
-   "image": "images/3d/anelli.webp",
+   "image": "anelli.webp",
    "tags": [
     "ころころ",
     "焼いて固まる"
@@ -1690,7 +1690,7 @@
    ],
    "similar": "anelli",
    "opposite": "mandilli-di-seta",
-   "image": "images/3d/lorighittas.webp",
+   "image": "lorighittas.webp",
    "tags": [
     "二重のねじれ",
     "強い弾力"
@@ -1759,7 +1759,7 @@
    ],
    "similar": "testaroli",
    "opposite": "malloreddus",
-   "image": "images/3d/corzetti.webp",
+   "image": "corzetti.webp",
    "tags": [
     "模様入り",
     "つるっと平ら"
@@ -1829,7 +1829,7 @@
    ],
    "similar": "fregola",
    "opposite": "rigatoni",
-   "image": "images/3d/su-filindeu.webp",
+   "image": "su-filindeu.webp",
    "tags": [
     "極細の糸",
     "ふわっと崩れる"
@@ -1896,7 +1896,7 @@
    ],
    "similar": "mandilli-di-seta",
    "opposite": "fregola",
-   "image": "images/3d/testaroli.webp",
+   "image": "testaroli.webp",
    "tags": [
     "もちっと",
     "クレープ風"
@@ -1965,7 +1965,7 @@
    ],
    "similar": "penne",
    "opposite": "fregola",
-   "image": "images/3d/garganelli.webp",
+   "image": "garganelli.webp",
    "tags": [
     "しなやか",
     "卵の生地"
@@ -2032,7 +2032,7 @@
    ],
    "similar": "testaroli",
    "opposite": "rigatoni",
-   "image": "images/3d/mandilli-di-seta.webp",
+   "image": "mandilli-di-seta.webp",
    "tags": [
     "とろける",
     "極薄"
