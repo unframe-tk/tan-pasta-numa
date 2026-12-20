@@ -1,12 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'tanPastaNuma.eaten.v1';
-
-  /* ================= 記録 ================= */
-  let eaten = new Set();
-  const load = () => { try { eaten = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); } catch (e) { eaten = new Set(); } };
-  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...eaten])); } catch (e) { /* 保存できない環境 */ } };
+  const SITE_URL = 'https://tan-pasta-numa.pages.dev/';
   const haptic = (p = 10) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 非対応 */ } };
 
   /* ================= 共通 ================= */
@@ -21,11 +16,11 @@
     .replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60))
     .replace(/[・\s\-'’]/g, '').replace(/ヴァ/g, 'バ').replace(/ヴィ/g, 'ビ').replace(/ヴェ/g, 'ベ').replace(/ヴ/g, 'ブ');
 
+  // 検索ワード：中黒を外したカタカナ名（例：メッツェ・マニケ → メッツェマニケ）
+  const kw = (p) => p.ja.replace(/・/g, '');
   const no = (p) => `No.${String(p.no).padStart(2, '0')}`;
   const rarity = (r) => `<span class="rarity r${r}">${esc(DATA.rarity[r].label)}</span>`;
   const img = (p, cls) => `<img class="${cls}" src="${esc(p.image)}" alt="${esc(p.ja)}" loading="lazy" decoding="async" width="600" height="450">`;
-  const meter = (n) => `<span class="meter" aria-label="5段階中${n}">${
-    Array.from({ length: 5 }, (_, i) => `<span class="${i < n ? 'on' : ''}"></span>`).join('')}</span>`;
 
   /* ================= 一覧 ================= */
   function chip(label, pressed, onClick) {
@@ -46,37 +41,70 @@
       () => { state.sauce = state.sauce === i ? -1 : i; renderList(); })));
   }
 
+  const RANK = { '◎': 0, '○': 1, '△': 2, '×': 3 };
+  // 和風だけは、実例のある◎に加えて、形から推定した○も出す
+  const isWafu = () => DATA.sauces[state.sauce] === '和風';
+  const ok = (m) => m === '◎' || (isWafu() && m === '○');
+
   function filtered() {
     const q = norm(state.q);
     return DATA.pastas.filter(p =>
       (!state.rarity || p.rarity === state.rarity) &&
-      (state.sauce < 0 || p.sauces[state.sauce][0] === '◎') &&
-      (!q || p._search.includes(q)));
+      (state.sauce < 0 || ok(p.sauces[state.sauce][0])) &&
+      (!q || p._search.includes(q)))
+      .sort((a, b) => state.sauce < 0 ? 0 : RANK[a.sauces[state.sauce][0]] - RANK[b.sauces[state.sauce][0]]);
   }
 
   function renderGrid() {
     const list = filtered();
-    $('filterNote').textContent = state.sauce >= 0
-      ? `${DATA.sauces[state.sauce]}が ◎ のパスタ　${list.length}種` : `${list.length}種`;
+    $('filterNote').textContent = state.sauce < 0 ? `${list.length}種`
+      : isWafu() ? `和風に合うパスタ　${list.length}種（◎は実例レシピあり、○は形からの推定）`
+      : `${DATA.sauces[state.sauce]}が ◎ のパスタ　${list.length}種`;
     $('grid').innerHTML = list.length ? list.map(p => `
       <a class="card" href="#${p.id}">
-        ${eaten.has(p.id) ? '<span class="done">EATEN ✓</span>' : ''}
+        ${state.sauce >= 0 ? `<span class="mk">${p.sauces[state.sauce][0]}</span>` : ''}
         <span class="no">${no(p)}</span>
         ${img(p, 'img')}
         <span class="name">${esc(p.ja)}</span>
         <span class="it">${esc(p.it)}</span>
         ${rarity(p.rarity)}
-        <span class="copy">${esc(p.copy)}</span>
       </a>`).join('') : '<p class="empty">該当するパスタがありません。<br>別のことばで探してみてください。</p>';
   }
 
-  function renderCounter() {
-    const n = DATA.pastas.filter(p => eaten.has(p.id)).length, total = DATA.pastas.length;
-    $('eatenCount').textContent = n; $('totalCount').textContent = `${total}種`;
-    $('progressBar').style.width = `${(n / total) * 100}%`;
-  }
+  function renderList() { renderChips(); renderGrid(); }
 
-  function renderList() { renderChips(); renderGrid(); renderCounter(); }
+  /* ================= シェア ================= */
+  // スマホは端末の共有メニュー（LINE・X・インスタのストーリーズなど）を開く。使えない環境では選択肢を出す
+  let current = null;
+  function shareData() {
+    if (current) {
+      return { title: `${current.ja} — 短パスタ沼`, text: `${current.ja}｜${current.copy} #短パスタ沼`, url: `${SITE_URL}#${current.id}` };
+    }
+    return { title: '短パスタ沼 — スパゲッティ以外のパスタ図鑑', text: '麺は、すするだけじゃない。妙な形には、ちゃんと理由がある。 #短パスタ沼', url: SITE_URL };
+  }
+  async function share(useCurrent) {
+    if (!useCurrent) current = null;
+    const d = shareData();
+    haptic(10);
+    if (navigator.share) {
+      try { await navigator.share(d); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const u = encodeURIComponent(d.url), t = encodeURIComponent(d.text);
+    $('shareX').href = `https://twitter.com/intent/tweet?text=${t}&url=${u}`;
+    $('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${u}`;
+    $('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+    $('shareCopy').textContent = 'リンクをコピー';
+    $('sheet').hidden = false;
+  }
+  async function copyLink() {
+    const url = shareData().url;
+    try { await navigator.clipboard.writeText(url); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = url; document.body.append(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) { /* 非対応 */ } ta.remove();
+    }
+    $('shareCopy').textContent = 'コピーしました';
+  }
 
   /* ================= 詳細 ================= */
   function nextCard(p, label) {
@@ -84,7 +112,7 @@
       <span class="label">${label}</span>
       ${img(p, 'img')}
       <div class="name">${esc(p.ja)}</div>
-      <div class="why">${esc(p.tags.join('　'))}</div>
+      <div class="why">${esc(p.tags.join('／'))}</div>
     </a>`;
   }
 
@@ -96,15 +124,10 @@
         <p class="d-no">${no(p)}　${esc(p.it.toUpperCase())}</p>
         <h1 class="d-name">${esc(p.ja)}</h1>
 
-        <dl class="facts">
-          <div><dt>レア度</dt><dd>${rarity(p.rarity)}</dd></div>
-          <div><dt>美味</dt><dd>${meter(p.taste)}</dd></div>
-          <div><dt>面白さ</dt><dd>${meter(p.fun)}</dd></div>
-        </dl>
-        <p class="where"><b>入手</b>${esc(DATA.rarity[p.rarity].where)}</p>
+        <p class="where">${rarity(p.rarity)}<span>${esc(DATA.rarity[p.rarity].where)}</span></p>
 
         <p class="d-copy">${esc(p.copy)}</p>
-        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        <p class="tags">${p.tags.map(esc).join('<i>／</i>')}</p>
 
         <section class="sec"><h2>ソース別・相性表<small>SAUCE</small></h2>
           <table class="sauce-table">${DATA.sauces.map((s, i) => {
@@ -113,10 +136,19 @@
               <td class="s">${esc(s)}</td><td class="m">${m}</td><td class="c">${esc(c)}</td></tr>`;
           }).join('')}
           </table>
+          <p class="basis">和風の根拠　${p.wafu.basis === '実例'
+            ? `実例レシピあり（<a href="${esc(p.wafu.src)}" target="_blank" rel="noopener">${esc(p.wafu.srcName)}</a>）`
+            : 'ネット上で実例が見つからず、形からの推定'}</p>
         </section>
 
         <section class="sec"><h2>実食メモ＆コツ<small>NOTES</small></h2>
           <div class="memo"><p>${esc(p.memo)}</p><p class="rule"><b>鉄則</b>${esc(p.tip)}</p></div>
+        </section>
+
+        <section class="sec"><h2>このパスタのレシピを探す<small>RECIPES</small></h2>
+          <ul class="recipes">
+            <li><a href="https://www.google.com/search?q=${encodeURIComponent(kw(p) + ' レシピ')}" target="_blank" rel="noopener"><span class="rt">Googleで「${esc(kw(p))} レシピ」を探す</span><span>↗</span></a></li>
+          </ul>
         </section>
 
         <section class="sec"><h2>基本情報<small>SPEC</small></h2>
@@ -127,15 +159,8 @@
           <div class="next">${nextCard(BY_ID[p.similar], '似た食感なら')}${nextCard(BY_ID[p.opposite], '真逆の体験なら')}</div>
         </section>
       </div>`;
-    syncEatBtn(p.id);
+    current = p;
     document.title = `${p.ja} — 短パスタ沼`;
-  }
-
-  function syncEatBtn(id) {
-    const on = eaten.has(id), b = $('eatBtn');
-    b.setAttribute('aria-pressed', String(on));
-    b.textContent = on ? '食べた済 ✓' : '食べた！';
-    b.dataset.id = id;
   }
 
   /* ================= ルーティング（#id で詳細） ================= */
@@ -149,23 +174,23 @@
     } else {
       $('detailView').hidden = true; $('listView').hidden = false;
       document.title = '短パスタ沼 — スパゲッティ以外のパスタ図鑑';
-      renderGrid(); renderCounter(); window.scrollTo(0, listScroll);
+      current = null;
+      renderGrid(); window.scrollTo(0, listScroll);
     }
   }
 
   function bind() {
     $('search').addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
     $('backBtn').addEventListener('click', e => { e.preventDefault(); haptic(8); location.hash = ''; });
-    $('eatBtn').addEventListener('click', () => {
-      const id = $('eatBtn').dataset.id; if (!id) return;
-      if (eaten.has(id)) { eaten.delete(id); haptic(10); } else { eaten.add(id); haptic([12, 40, 18]); }
-      save(); syncEatBtn(id);
-    });
+    $('shareBtn').addEventListener('click', () => share(true));
+    $('shareSite').addEventListener('click', () => share(false));
+    $('shareCopy').addEventListener('click', copyLink);
+    $('sheetClose').addEventListener('click', () => { $('sheet').hidden = true; });
+    $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').hidden = true; });
     window.addEventListener('hashchange', route);
   }
 
   async function init() {
-    load();
     try {
       const res = await fetch('pastas.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
